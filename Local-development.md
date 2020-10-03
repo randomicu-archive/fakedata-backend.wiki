@@ -20,6 +20,7 @@ WEB_CONCURRENCY=3
 ```
 
 `echo "dotenv" > .envrc`
+
 `direnv allow`
 
 Run migrations: `yoyo apply -vv --batch --database "$FAKEDATA_DATABASE_URL"`
