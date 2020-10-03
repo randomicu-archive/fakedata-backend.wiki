@@ -67,3 +67,9 @@ Check if it works: `curl localhost:8000/v1/ru/person | jq`
   "passport": "31 16969437"
 }
 ```
+
+## Run tests
+
+Create _test database: `createdb --host 172.19.0.10 --username postgres --password fakedata_test`
+
+Run pytest: `PYTHONPATH=$(pwd) poetry run pytest`
