@@ -26,3 +26,44 @@ WEB_CONCURRENCY=3
 Run migrations: `yoyo apply -vv --batch --database "$FAKEDATA_DATABASE_URL"`
 
 Run application: `PYTHONPATH=$(pwd) uvicorn app.main:app --reload --workers 1 --host 0.0.0.0 --port 8000`
+
+Check if it works: `curl localhost:8000/v1/ru/person | jq`
+
+```
+{
+  "academic_degree": "Кандидат наук",
+  "age": 31,
+  "avatar": "https://api.adorable.io/avatars/256/a88ad79526be656acce8eb839ca9bf63.png",
+  "blood_type": "O−",
+  "email": "commander1964@yahoo.com",
+  "first_name": "Ореста",
+  "full_name": "Диляна Гулянникова",
+  "gender": "Female",
+  "height": "1.77",
+  "identifier": "96-67/78",
+  "language": "Немецкий",
+  "last_name": "Белопашенцева",
+  "name": "Аксулу",
+  "nationality": "Латышка",
+  "occupation": "Оператор ПК",
+  "password": "dhewVsA+",
+  "political_views": "Консервативные",
+  "sexual_orientation": "Гетеросексуальность",
+  "social_media_profile": "https://twitter.com/escudero_1954",
+  "surname": "Духлебова",
+  "telephone": "+7-(909)-812-74-78",
+  "title": "Мисс",
+  "university": "Госуниверситет нефти и газа имени Губкина",
+  "username": "shearwater1825",
+  "views_on": "Компромиссное",
+  "weight": 50,
+  "work_experience": 9,
+  "worldview": "Агностицизм",
+  "patronymic": "Ермолаевна",
+  "inn": "732312020759",
+  "kpp": "500087422",
+  "bic": "040538445",
+  "ogrn": "5747975945305",
+  "passport": "31 16969437"
+}
+```
