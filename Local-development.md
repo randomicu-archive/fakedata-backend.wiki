@@ -1,3 +1,5 @@
+## Docker environment
+
 Create docker network with name `containers`: `docker network create --subnet=172.19.0.0/16 containers`
 
 Run Postgresql container there and assign 172.19.0.10 as IP address: `docker run --rm --network containers --ip=172.19.0.10 --name database --detach --env POSTGRES_PASSWORD=password -e POSTGRES_DB=fakedata postgres:13-alpine`
@@ -63,3 +65,7 @@ Check if it works: `curl localhost:8000/v1/ru/person | jq`
 Create _test database: `createdb --host 172.19.0.10 --username postgres --password fakedata_test`
 
 Run pytest: `PYTHONPATH=$(pwd) poetry run pytest`
+
+## Run migrations container
+
+`docker run --rm --network containers --ip=172.19.0.99 --name database-migration --env "FAKEDATA_DATABASE_URL=postgresql://postgres:password@database/fakedata" ghcr.io/randomicu/fakedata-database`
